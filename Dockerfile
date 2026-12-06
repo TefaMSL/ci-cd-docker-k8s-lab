@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1.7
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 WORKDIR /build
 COPY app/ /build/app/
 RUN python -m py_compile /build/app/server.py
 
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 LABEL org.opencontainers.image.title="ci-cd-docker-k8s-lab" \
       org.opencontainers.image.source="https://github.com/TefaMSL/ci-cd-docker-k8s-lab" \
       org.opencontainers.image.licenses="MIT"
